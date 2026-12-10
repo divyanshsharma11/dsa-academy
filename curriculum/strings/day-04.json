@@ -1,0 +1,420 @@
+{
+  "id": "strings-day-04",
+  "topic": "Strings",
+  "title": "Strings \u00b7 Beginner scans",
+  "goal": "Reuse array skills on ASCII strings. Count and find characters, build a reversed result, and recognize word boundaries.",
+  "time": "Practice at your own pace",
+  "resources": [
+    [
+      "MDN / String",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String",
+      "Review string indexing and why strings are immutable."
+    ],
+    [
+      "MDN / Loops and iteration",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+      "Review the loop patterns used in string scans."
+    ]
+  ],
+  "external": [
+    [
+      "Reverse String",
+      "https://leetcode.com/problems/reverse-string/",
+      "External version mutates a character array."
+    ],
+    [
+      "Valid Palindrome",
+      "https://leetcode.com/problems/valid-palindrome/",
+      "External version also normalizes case and ignores punctuation."
+    ],
+    [
+      "Number of Segments in a String",
+      "https://leetcode.com/problems/number-of-segments-in-a-string/",
+      "Related count of groups separated by spaces. Check the external constraints."
+    ]
+  ],
+  "lessons": [
+    {
+      "name": "Read and count characters",
+      "body": "For the ASCII inputs used here, text[i] reads a character at index i. You can count matching characters or stop at the first match.",
+      "code": "\"banana\"[1] -> \"a\"",
+      "task": "Which index contains the first a in banana?"
+    },
+    {
+      "name": "Build a string in reverse",
+      "body": "Strings are immutable. Read from the last index toward the first and build a new result. A palindrome matches its reverse.",
+      "code": "\"level\" -> \"level\"; \"note\" -> \"eton\"",
+      "task": "Is the case-sensitive string Level a palindrome?"
+    },
+    {
+      "name": "Find where words begin",
+      "body": "For these exercises, a word is a maximal group of non-space characters. Count the first non-space character after the start or a space.",
+      "code": "\"  go  now \" -> word starts at indices 2 and 6",
+      "task": "Do two consecutive spaces contribute a word?"
+    }
+  ],
+  "quiz": [
+    [
+      "What is the first index of an ASCII string?",
+      [
+        "0",
+        "1",
+        "-1"
+      ],
+      0,
+      "Index 0 is the first position."
+    ],
+    [
+      "What is the last valid index of a nonempty string?",
+      [
+        "text.length",
+        "text.length - 1",
+        "Always 0"
+      ],
+      1,
+      "A string of length n has indices 0 through n - 1."
+    ],
+    [
+      "Which equals its reverse under case-sensitive comparison?",
+      [
+        "Level",
+        "ab",
+        "level"
+      ],
+      2,
+      "Reversing level yields the same sequence of characters."
+    ],
+    [
+      "When do you count a word?",
+      [
+        "At every space",
+        "At a non-space character following the start or a space",
+        "At every non-space character"
+      ],
+      1,
+      "This counts each run of non-space characters once."
+    ],
+    [
+      "How many words are in a string containing only spaces?",
+      [
+        "0",
+        "1",
+        "One per space"
+      ],
+      0,
+      "A word requires at least one non-space character."
+    ]
+  ],
+  "exercises": [
+    {
+      "id": "countAsciiVowels",
+      "fn": "countAsciiVowels",
+      "name": "Count vowels",
+      "input": "text: ASCII string",
+      "output": "Integer count",
+      "prompt": "Count the letters a, e, i, o, and u, ignoring case. Do not count y. Return 0 for an empty string.",
+      "constraints": "Only ASCII input is used. Empty strings are allowed.",
+      "exampleExplanation": "A, i, and E count. The space and the other letters do not.",
+      "hints": [
+        "Use one counter and scan one character at a time.",
+        "Normalize each character to lower case before checking the five vowels."
+      ],
+      "starter": "function countAsciiVowels(text) {\n  // Write your solution here\n}",
+      "solution": "function countAsciiVowels(text) {\n  let count = 0;\n  for (const character of text) {\n    if ('aeiou'.includes(character.toLowerCase())) count++;\n  }\n  return count;\n}",
+      "analysis": "Theta(n) time and Theta(1) auxiliary space.",
+      "samples": [
+        [
+          [
+            "Air bEnd"
+          ],
+          3
+        ]
+      ],
+      "submission": [
+        [
+          [
+            ""
+          ],
+          0
+        ],
+        [
+          [
+            "rhythm"
+          ],
+          0
+        ],
+        [
+          [
+            "AEIOUaeiou"
+          ],
+          10
+        ],
+        [
+          [
+            "b2 u!"
+          ],
+          1
+        ]
+      ],
+      "practice": [
+        [
+          "Reverse Vowels of a String",
+          "https://leetcode.com/problems/reverse-vowels-of-a-string/",
+          "Optional follow-up using the same vowel classification. Reordering is a separate step."
+        ]
+      ],
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": false
+    },
+    {
+      "id": "firstAsciiCharacter",
+      "fn": "firstAsciiCharacter",
+      "name": "Find the first matching character",
+      "input": "text: ASCII string, target: one ASCII character",
+      "output": "First matching index, or -1",
+      "prompt": "Return the zero-based index of the first exact, case-sensitive match for target. Return -1 if there is no match.",
+      "constraints": "Only ASCII input is used. Empty strings are allowed. Target has length 1.",
+      "exampleExplanation": "The lowercase \"a\" occurs first at index 1.",
+      "hints": [
+        "You need the index, so an indexed loop is useful.",
+        "Return the index as soon as the character matches. Return -1 after the loop."
+      ],
+      "starter": "function firstAsciiCharacter(text, target) {\n  // Write your solution here\n}",
+      "solution": "function firstAsciiCharacter(text, target) {\n  for (let i = 0; i < text.length; i++) {\n    if (text[i] === target) return i;\n  }\n  return -1;\n}",
+      "analysis": "O(n) worst-case time and Theta(1) auxiliary space.",
+      "samples": [
+        [
+          [
+            "banana",
+            "a"
+          ],
+          1
+        ]
+      ],
+      "submission": [
+        [
+          [
+            "",
+            "a"
+          ],
+          -1
+        ],
+        [
+          [
+            "Apple",
+            "a"
+          ],
+          -1
+        ],
+        [
+          [
+            "x",
+            "x"
+          ],
+          0
+        ],
+        [
+          [
+            "go now",
+            " "
+          ],
+          2
+        ]
+      ],
+      "practice": [
+        [
+          "Find the Index of the First Occurrence in a String",
+          "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
+          "Extends the search from one character to a substring."
+        ]
+      ],
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": false
+    },
+    {
+      "id": "reverseAscii",
+      "fn": "reverseAscii",
+      "name": "Reverse a string",
+      "input": "text: ASCII string",
+      "output": "Reversed string",
+      "prompt": "Return the characters of text in reverse order. Keep spaces, punctuation, and case.",
+      "constraints": "Only ASCII input is used. Empty strings are allowed.",
+      "exampleExplanation": "Read e, t, o, then n from right to left.",
+      "hints": [
+        "Start at the last index.",
+        "Collect each character in that order and join the characters at the end."
+      ],
+      "starter": "function reverseAscii(text) {\n  // Write your solution here\n}",
+      "solution": "function reverseAscii(text) {\n  const reversed = [];\n  for (let i = text.length - 1; i >= 0; i--) reversed.push(text[i]);\n  return reversed.join('');\n}",
+      "analysis": "Theta(n) time, Theta(n) output space and Theta(n) auxiliary space for the temporary character array.",
+      "samples": [
+        [
+          [
+            "note"
+          ],
+          "eton"
+        ]
+      ],
+      "submission": [
+        [
+          [
+            ""
+          ],
+          ""
+        ],
+        [
+          [
+            "x"
+          ],
+          "x"
+        ],
+        [
+          [
+            "a b!"
+          ],
+          "!b a"
+        ],
+        [
+          [
+            "AbA"
+          ],
+          "AbA"
+        ]
+      ],
+      "practice": [
+        [
+          "Reverse String",
+          "https://leetcode.com/problems/reverse-string/",
+          "External version mutates a character array."
+        ]
+      ],
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": false
+    },
+    {
+      "id": "isExactPalindrome",
+      "fn": "isExactPalindrome",
+      "name": "Check a palindrome",
+      "input": "text: ASCII string",
+      "output": "Boolean",
+      "prompt": "Return true when text reads exactly the same forwards and backwards. Case, punctuation, and spaces are significant. The empty string is a palindrome.",
+      "constraints": "Only ASCII input is used. Empty strings are allowed.",
+      "exampleExplanation": "Reading \"level\" backwards gives the same string.",
+      "hints": [
+        "Reuse the reverse-string idea from this day.",
+        "Build the reverse, then compare it to the whole original string."
+      ],
+      "starter": "function isExactPalindrome(text) {\n  // Write your solution here\n}",
+      "solution": "function isExactPalindrome(text) {\n  const reversed = [];\n  for (let i = text.length - 1; i >= 0; i--) reversed.push(text[i]);\n  return text === reversed.join('');\n}",
+      "analysis": "Theta(n) time and Theta(n) auxiliary space for this reference approach.",
+      "samples": [
+        [
+          [
+            "level"
+          ],
+          true
+        ]
+      ],
+      "submission": [
+        [
+          [
+            ""
+          ],
+          true
+        ],
+        [
+          [
+            "Level"
+          ],
+          false
+        ],
+        [
+          [
+            "ab"
+          ],
+          false
+        ],
+        [
+          [
+            "a a"
+          ],
+          true
+        ]
+      ],
+      "practice": [
+        [
+          "Valid Palindrome",
+          "https://leetcode.com/problems/valid-palindrome/",
+          "External version also normalizes case and ignores punctuation."
+        ]
+      ],
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": false
+    },
+    {
+      "id": "countSpaceSeparatedWords",
+      "fn": "countSpaceSeparatedWords",
+      "name": "Count words separated by spaces",
+      "input": "text: printable ASCII string",
+      "output": "Integer word count",
+      "prompt": "A word is a consecutive group of characters other than the literal space. Count words, ignoring leading, trailing, and repeated spaces. Punctuation belongs to the surrounding group.",
+      "constraints": "Only ASCII input is used. Empty strings are allowed. No tabs or line breaks.",
+      "exampleExplanation": "The two groups of non-space characters are \"go\" and \"now\".",
+      "hints": [
+        "Count word starts rather than spaces.",
+        "A non-space character starts a word at index 0 or immediately after a space."
+      ],
+      "starter": "function countSpaceSeparatedWords(text) {\n  // Write your solution here\n}",
+      "solution": "function countSpaceSeparatedWords(text) {\n  let words = 0;\n  for (let i = 0; i < text.length; i++) {\n    if (text[i] !== ' ' && (i === 0 || text[i - 1] === ' ')) words++;\n  }\n  return words;\n}",
+      "analysis": "Theta(n) time and Theta(1) auxiliary space.",
+      "samples": [
+        [
+          [
+            "  go  now "
+          ],
+          2
+        ]
+      ],
+      "submission": [
+        [
+          [
+            ""
+          ],
+          0
+        ],
+        [
+          [
+            "   "
+          ],
+          0
+        ],
+        [
+          [
+            "one"
+          ],
+          1
+        ],
+        [
+          [
+            "a!  b c?"
+          ],
+          3
+        ]
+      ],
+      "practice": [
+        [
+          "Number of Segments in a String",
+          "https://leetcode.com/problems/number-of-segments-in-a-string/",
+          "Related count of groups separated by spaces. Check the external constraints."
+        ]
+      ],
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": false
+    }
+  ]
+}

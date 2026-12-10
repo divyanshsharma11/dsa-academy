@@ -1,0 +1,518 @@
+{
+  "id": "arrays-day-03",
+  "topic": "Arrays",
+  "title": "Arrays \u00b7 Scans and state",
+  "goal": "Build on the first two days by skipping indices, filtering values, comparing arrays, and tracking consecutive runs.",
+  "time": "Practice at your own pace",
+  "resources": [
+    [
+      "MDN / Indexed collections",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
+      "Review array traversal and indexing."
+    ]
+  ],
+  "external": [
+    [
+      "Remove Element",
+      "https://leetcode.com/problems/remove-element/",
+      "Related filtering with a different in-place contract."
+    ],
+    [
+      "Compare the Triplets",
+      "https://www.hackerrank.com/challenges/compare-the-triplets/problem",
+      "Compare two arrays index by index under a different scoring rule."
+    ],
+    [
+      "Consecutive Characters",
+      "https://leetcode.com/problems/consecutive-characters/",
+      "Find the longest run, this time in a string."
+    ]
+  ],
+  "lessons": [
+    {
+      "name": "Choose what each index contributes",
+      "body": "A scan can visit only certain indices, or visit every index and decide which values to retain.",
+      "code": "[4, 7, -2, 6, 8] -> indices 0, 2, 4 -> 4 + (-2) + 8",
+      "task": "Which positions are included if the array length is even?"
+    },
+    {
+      "name": "Compare values by position",
+      "body": "Equal lengths are necessary for two arrays to match. Then compare corresponding values until a mismatch or the end.",
+      "code": "[2, 5] and [2, 5] match; [2, 5] and [5, 2] do not.",
+      "task": "Why can an array with an extra value never match?"
+    },
+    {
+      "name": "Track a run",
+      "body": "A run is a contiguous group of equal values. Keep the current run length and the best seen so far.",
+      "code": "[3, 3, 1, 1, 1, 3] -> run lengths 2, 3, 1",
+      "task": "When does the current run reset to 1?"
+    }
+  ],
+  "quiz": [
+    [
+      "Which indices are even?",
+      [
+        "0, 2, 4",
+        "1, 3, 5",
+        "Only 2, 4"
+      ],
+      0,
+      "JavaScript starts indexing at 0, which is even."
+    ],
+    [
+      "Should zero be kept when filtering strictly positive values?",
+      [
+        "Yes",
+        "No",
+        "Only at index 0"
+      ],
+      1,
+      "A strictly positive value is greater than zero."
+    ],
+    [
+      "Can [2, 5] and [5, 2] be equal element by element?",
+      [
+        "Yes",
+        "Only without duplicates",
+        "No"
+      ],
+      2,
+      "Matching values must occur at the same positions."
+    ],
+    [
+      "What happens to the current run when the value changes?",
+      [
+        "Reset it to 1",
+        "Reset it to 0",
+        "Keep it unchanged"
+      ],
+      0,
+      "The new value itself begins a run of length 1."
+    ],
+    [
+      "What is the longest equal run in [1, 2, 1, 1]?",
+      [
+        "1",
+        "2",
+        "3"
+      ],
+      1,
+      "The two final 1s form a run. The first 1 is separated by 2."
+    ]
+  ],
+  "exercises": [
+    {
+      "id": "sumEvenIndices",
+      "fn": "sumEvenIndices",
+      "name": "Sum values at even indices",
+      "input": "nums: integer array",
+      "output": "Integer sum",
+      "prompt": "Add the values at indices 0, 2, 4, and so on. Return 0 for an empty array. Leave the array unchanged.",
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. Empty arrays are allowed. Intermediate sums fit the safe integer range.",
+      "exampleExplanation": "Use 4, -2, and 8 from indices 0, 2, and 4.",
+      "hints": [
+        "Start at index 0.",
+        "Increase the loop index by 2 each time."
+      ],
+      "starter": "function sumEvenIndices(nums) {\n  // Write your solution here\n}",
+      "solution": "function sumEvenIndices(nums) {\n  let total = 0;\n  for (let i = 0; i < nums.length; i += 2) total += nums[i];\n  return total;\n}",
+      "analysis": "Theta(n) time and Theta(1) auxiliary space.",
+      "samples": [
+        [
+          [
+            [
+              4,
+              7,
+              -2,
+              6,
+              8
+            ]
+          ],
+          10
+        ]
+      ],
+      "submission": [
+        [
+          [
+            []
+          ],
+          0
+        ],
+        [
+          [
+            [
+              -5
+            ]
+          ],
+          -5
+        ],
+        [
+          [
+            [
+              0,
+              99,
+              -4,
+              83
+            ]
+          ],
+          -4
+        ],
+        [
+          [
+            [
+              2,
+              4
+            ]
+          ],
+          2
+        ]
+      ],
+      "practice": [
+        [
+          "Simple Array Sum",
+          "https://www.hackerrank.com/challenges/simple-array-sum/problem",
+          "Practice the same accumulator with all indices included."
+        ]
+      ],
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": false
+    },
+    {
+      "id": "keepPositive",
+      "fn": "keepPositive",
+      "name": "Keep positive values",
+      "input": "nums: integer array",
+      "output": "New array of positive values",
+      "prompt": "Return a new array containing only the values greater than zero, in their original order. Leave the input unchanged.",
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. Empty arrays are allowed.",
+      "exampleExplanation": "Only 3 and 2 meet the condition. Keep their original order.",
+      "hints": [
+        "Start with an empty result array.",
+        "Append a value only when it is greater than zero."
+      ],
+      "starter": "function keepPositive(nums) {\n  // Write your solution here\n}",
+      "solution": "function keepPositive(nums) {\n  const result = [];\n  for (const value of nums) {\n    if (value > 0) result.push(value);\n  }\n  return result;\n}",
+      "analysis": "Theta(n) time, O(n) output space and Theta(1) auxiliary space excluding output.",
+      "samples": [
+        [
+          [
+            [
+              -1,
+              3,
+              0,
+              2
+            ]
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      ],
+      "submission": [
+        [
+          [
+            []
+          ],
+          []
+        ],
+        [
+          [
+            [
+              0,
+              -1,
+              -2
+            ]
+          ],
+          []
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ]
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              -1,
+              2
+            ]
+          ],
+          [
+            2,
+            2
+          ]
+        ]
+      ],
+      "practice": [
+        [
+          "Remove Element",
+          "https://leetcode.com/problems/remove-element/",
+          "Related filtering with a different in-place contract."
+        ]
+      ],
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": true
+    },
+    {
+      "id": "firstAdjacentRepeat",
+      "fn": "firstAdjacentRepeat",
+      "name": "Find the first adjacent repeat",
+      "input": "nums: integer array",
+      "output": "Index of the second value in the first matching pair, or -1",
+      "prompt": "Scan from left to right. If two neighboring values are equal, return the index of the second value of the first such pair. Return -1 if none match.",
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. Empty arrays are allowed.",
+      "exampleExplanation": "The first equal neighbors are 4 and 4 at indices 1 and 2. Return 2.",
+      "hints": [
+        "Start at index 1 so there is a previous value.",
+        "Return the current index as soon as the current value equals its predecessor."
+      ],
+      "starter": "function firstAdjacentRepeat(nums) {\n  // Write your solution here\n}",
+      "solution": "function firstAdjacentRepeat(nums) {\n  for (let i = 1; i < nums.length; i++) {\n    if (nums[i] === nums[i - 1]) return i;\n  }\n  return -1;\n}",
+      "analysis": "O(n) worst-case time and Theta(1) auxiliary space.",
+      "samples": [
+        [
+          [
+            [
+              8,
+              4,
+              4,
+              3,
+              3
+            ]
+          ],
+          2
+        ]
+      ],
+      "submission": [
+        [
+          [
+            []
+          ],
+          -1
+        ],
+        [
+          [
+            [
+              7
+            ]
+          ],
+          -1
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          -1
+        ],
+        [
+          [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          1
+        ]
+      ],
+      "practice": [
+        [
+          "Consecutive Characters",
+          "https://leetcode.com/problems/consecutive-characters/",
+          "Find the longest run, this time in a string."
+        ]
+      ],
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": false
+    },
+    {
+      "id": "arraysMatch",
+      "fn": "arraysMatch",
+      "name": "Compare two arrays",
+      "input": "a, b: integer arrays",
+      "output": "Boolean",
+      "prompt": "Return true when both arrays have equal lengths and the same values at every index. Leave both arrays unchanged.",
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. Empty arrays are allowed.",
+      "exampleExplanation": "The lengths are equal, but index 1 contains 5 in the first array and 9 in the second.",
+      "hints": [
+        "A difference in length is enough to return false.",
+        "Compare values at the same index. Return true only if you finish without a mismatch."
+      ],
+      "starter": "function arraysMatch(a, b) {\n  // Write your solution here\n}",
+      "solution": "function arraysMatch(a, b) {\n  if (a.length !== b.length) return false;\n  for (let i = 0; i < a.length; i++) {\n    if (a[i] !== b[i]) return false;\n  }\n  return true;\n}",
+      "analysis": "O(n) worst-case time for arrays of equal length n and Theta(1) auxiliary space.",
+      "samples": [
+        [
+          [
+            [
+              2,
+              5,
+              8
+            ],
+            [
+              2,
+              9,
+              8
+            ]
+          ],
+          false
+        ]
+      ],
+      "submission": [
+        [
+          [
+            [],
+            []
+          ],
+          true
+        ],
+        [
+          [
+            [
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            [
+              -3,
+              0,
+              4
+            ],
+            [
+              -3,
+              0,
+              4
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          false
+        ]
+      ],
+      "practice": [
+        [
+          "Compare the Triplets",
+          "https://www.hackerrank.com/challenges/compare-the-triplets/problem",
+          "Compare two arrays index by index under a different scoring rule."
+        ]
+      ],
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": false
+    },
+    {
+      "id": "longestEqualRun",
+      "fn": "longestEqualRun",
+      "name": "Find the longest run of equal values",
+      "input": "nums: integer array",
+      "output": "Integer run length",
+      "prompt": "Return the largest number of consecutive equal values in the array. Return 0 for an empty array. Leave the array unchanged.",
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. Empty arrays are allowed.",
+      "exampleExplanation": "The three consecutive 1s make the longest run. The two groups of 3s are separate.",
+      "hints": [
+        "Keep the length of the current run and the best length seen so far.",
+        "If the value changes, start the next run at length 1."
+      ],
+      "starter": "function longestEqualRun(nums) {\n  // Write your solution here\n}",
+      "solution": "function longestEqualRun(nums) {\n  let current = 0;\n  let best = 0;\n  for (let i = 0; i < nums.length; i++) {\n    current = i > 0 && nums[i] === nums[i - 1] ? current + 1 : 1;\n    if (current > best) best = current;\n  }\n  return best;\n}",
+      "analysis": "Theta(n) time and Theta(1) auxiliary space.",
+      "samples": [
+        [
+          [
+            [
+              3,
+              3,
+              1,
+              1,
+              1,
+              3
+            ]
+          ],
+          3
+        ]
+      ],
+      "submission": [
+        [
+          [
+            []
+          ],
+          0
+        ],
+        [
+          [
+            [
+              9
+            ]
+          ],
+          1
+        ],
+        [
+          [
+            [
+              2,
+              2,
+              2,
+              2
+            ]
+          ],
+          4
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              1,
+              3
+            ]
+          ],
+          1
+        ]
+      ],
+      "practice": [
+        [
+          "Consecutive Characters",
+          "https://leetcode.com/problems/consecutive-characters/",
+          "Find the longest run, this time in a string."
+        ]
+      ],
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": false
+    }
+  ]
+}

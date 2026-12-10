@@ -1,0 +1,544 @@
+{
+  "title": "Arrays · Easy progression",
+  "time": "60–100 min",
+  "goal": "Build on Day 1 with running state, neighboring elements and stable rearrangement. These are introductory exercises; harder array patterns come later.",
+  "resources": [
+    [
+      "MDN · Arrays",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Arrays",
+      "Review array indexing and length."
+    ],
+    [
+      "MDN · Loops and iteration",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+      "Review for loops and for...of."
+    ],
+    [
+      "MDN · Indexed collections",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Indexed_collections",
+      "Review indexed access and iterating arrays."
+    ]
+  ],
+  "lessons": [
+    {
+      "name": "Cumulative state",
+      "body": "A running sum includes all values seen so far. Store the current total after each addition.",
+      "code": "[2, 3, -1] → [2, 5, 4]",
+      "task": "Trace the running sum of [5, -2, 1]."
+    },
+    {
+      "name": "Compare neighbors and track two values",
+      "body": "A nondecreasing array never has a value smaller than its predecessor. To find the second-largest distinct value, keep track of two different maxima.",
+      "code": "[3, 7, 7, 4] → second largest 4",
+      "task": "Why must duplicate maximum values be ignored?"
+    },
+    {
+      "name": "Stable rearrangement",
+      "body": "A write index tells you where to place the next retained item. For move zeroes, retain the order of nonzero values and fill the remaining positions with zeros.",
+      "code": "[0, 4, 0, 2] → [4, 2, 0, 0]",
+      "task": "Trace the write index for this example."
+    }
+  ],
+  "quiz": [
+    [
+      "The running sum of [2, 3, -1] is?",
+      [
+        "[2, 5, 4]",
+        "[2, 3, -1]",
+        "[4, 4, 4]"
+      ],
+      0,
+      "Each output includes all values through that index."
+    ],
+    [
+      "Is [1, 1, 3] nondecreasing?",
+      [
+        "No",
+        "Yes",
+        "Only if duplicates are removed"
+      ],
+      1,
+      "Equal neighbors are allowed."
+    ],
+    [
+      "Second-largest distinct value in [7, 7, 4]?",
+      [
+        "7",
+        "0",
+        "4"
+      ],
+      2,
+      "Duplicates of the maximum are ignored."
+    ],
+    [
+      "Move zeroes must preserve what?",
+      [
+        "Relative order of nonzero values",
+        "Original positions of zeroes",
+        "Sorted order"
+      ],
+      0,
+      "Stable rearrangement retains nonzero order."
+    ],
+    [
+      "In a sorted array, duplicates are normally found where?",
+      [
+        "Only at the end",
+        "Adjacent to equal values",
+        "At random positions"
+      ],
+      1,
+      "Equal values are contiguous in a sorted array."
+    ]
+  ],
+  "exercises": [
+    {
+      "name": "Running sum",
+      "fn": "runningSum",
+      "prompt": "Return a new array where each element is the sum of input elements from index 0 through that index. Empty arrays are allowed; all intermediate sums fit safe JavaScript integers. Do not modify the input.",
+      "starter": "function runningSum(nums) {\n  // Write your solution here\n}",
+      "solution": "function runningSum(nums) {\n  let total = 0;\n  const out = [];\n  for (const n of nums) { total += n; out.push(total); }\n  return out;\n}",
+      "analysis": "Θ(n) time, Θ(n) output space and Θ(1) auxiliary space excluding output.",
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": true,
+      "id": "runningSum",
+      "exampleExplanation": "The totals after each addition are 1, 3, 6, and 10.",
+      "input": "nums: array of safe integers",
+      "output": "New array of prefix totals",
+      "hints": [
+        "Keep a cumulative total and append it after each addition.",
+        "Append the total inside the loop, immediately after updating it."
+      ],
+      "practice": [
+        [
+          "1480 · Running Sum of 1d Array",
+          "https://leetcode.com/problems/running-sum-of-1d-array/",
+          "Similar cumulative-sum task; external constraints differ."
+        ]
+      ],
+      "samples": [
+        [
+          [
+            [
+              1,
+              2,
+              3,
+              4
+            ]
+          ],
+          [
+            1,
+            3,
+            6,
+            10
+          ]
+        ]
+      ],
+      "submission": [
+        [
+          [
+            []
+          ],
+          []
+        ],
+        [
+          [
+            [
+              -2,
+              3,
+              -1
+            ]
+          ],
+          [
+            -2,
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            [
+              5
+            ]
+          ],
+          [
+            5
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          [
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. The array may be empty. Intermediate sums fit in the safe integer range."
+    },
+    {
+      "name": "Check if sorted",
+      "fn": "isSorted",
+      "prompt": "Return true if the integer array is in nondecreasing order (equal neighbors are allowed), otherwise false. Empty and single-element arrays are sorted. Do not modify the input.",
+      "starter": "function isSorted(nums) {\n  // Write your solution here\n}",
+      "solution": "function isSorted(nums) {\n  for (let i = 1; i < nums.length; i++) {\n    if (nums[i] < nums[i-1]) return false;\n  }\n  return true;\n}",
+      "analysis": "O(n) worst-case time, Θ(1) auxiliary space.",
+      "noMutation": true,
+      "sameArray": false,
+      "id": "isSorted",
+      "exampleExplanation": "Every value is greater than or equal to its predecessor.",
+      "input": "nums: array of safe integers",
+      "output": "Boolean",
+      "hints": [
+        "Compare every element with its preceding neighbor.",
+        "Start at index 1. An inversion lets you return false immediately."
+      ],
+      "practice": [
+        [
+          "LeetCode / Monotonic Array",
+          "https://leetcode.com/problems/monotonic-array/",
+          "Extends the comparison to check both nondecreasing and nonincreasing order."
+        ]
+      ],
+      "samples": [
+        [
+          [
+            [
+              1,
+              2,
+              2,
+              4
+            ]
+          ],
+          true
+        ]
+      ],
+      "submission": [
+        [
+          [
+            [
+              1,
+              4,
+              2
+            ]
+          ],
+          false
+        ],
+        [
+          [
+            []
+          ],
+          true
+        ],
+        [
+          [
+            [
+              5
+            ]
+          ],
+          true
+        ],
+        [
+          [
+            [
+              -3,
+              -2,
+              -1
+            ]
+          ],
+          true
+        ]
+      ],
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. The array may be empty."
+    },
+    {
+      "name": "Second-largest distinct element",
+      "fn": "secondLargest",
+      "prompt": "Return the second-largest distinct integer, or null if there are fewer than two distinct values. Do not modify the input. Try a single scan.",
+      "starter": "function secondLargest(nums) {\n  // Write your solution here\n}",
+      "solution": "function secondLargest(nums) {\n  let best = -Infinity, second = -Infinity;\n  for (const n of nums) {\n    if (n > best) { second = best; best = n; }\n    else if (n < best && n > second) second = n;\n  }\n  return second === -Infinity ? null : second;\n}",
+      "analysis": "Θ(n) time, Θ(1) auxiliary space.",
+      "noMutation": true,
+      "sameArray": false,
+      "id": "secondLargest",
+      "exampleExplanation": "Ignore the repeated 9. Of the remaining values, 7 is greatest.",
+      "input": "nums: array of safe integers",
+      "output": "Second-largest distinct integer, or null",
+      "hints": [
+        "Track the largest and runner-up separately; ignore duplicate maxima.",
+        "When a new maximum arrives, the old maximum becomes the runner-up."
+      ],
+      "practice": [
+        [
+          "HackerRank / Find the Runner-Up Score",
+          "https://www.hackerrank.com/challenges/find-second-maximum-number-in-a-list/problem",
+          "Same distinct runner-up idea. The external exercise is in the Python track."
+        ]
+      ],
+      "samples": [
+        [
+          [
+            [
+              4,
+              9,
+              7,
+              9
+            ]
+          ],
+          7
+        ]
+      ],
+      "submission": [
+        [
+          [
+            [
+              5,
+              5
+            ]
+          ],
+          null
+        ],
+        [
+          [
+            []
+          ],
+          null
+        ],
+        [
+          [
+            [
+              -9,
+              -3,
+              -5
+            ]
+          ],
+          -5
+        ],
+        [
+          [
+            [
+              2,
+              1
+            ]
+          ],
+          1
+        ]
+      ],
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. The array may be empty."
+    },
+    {
+      "name": "Move zeroes to the end",
+      "fn": "moveZeroes",
+      "prompt": "Modify the input array so all nonzero values retain their order and zeros come last. Return the same array. Empty input is allowed. Aim for constant extra space. All arithmetic fits safe JavaScript integers.",
+      "starter": "function moveZeroes(nums) {\n  // Write your solution here\n}",
+      "solution": "function moveZeroes(nums) {\n  let w=0;\n  for (const x of nums) if (x!==0) nums[w++]=x;\n  while (w<nums.length) nums[w++]=0;\n  return nums;\n}",
+      "analysis": "Θ(n) time and Θ(1) auxiliary space. The judge also checks same-array return.",
+      "noMutation": false,
+      "sameArray": true,
+      "id": "moveZeroes",
+      "exampleExplanation": "4 and -2 keep their order, and both zeroes follow them.",
+      "input": "nums: array of safe integers",
+      "output": "The same array, modified in place",
+      "hints": [
+        "Use a write index for nonzero items, then fill the rest with zeros.",
+        "Write each nonzero to the next free slot. Fill from that slot to the end afterward."
+      ],
+      "practice": [
+        [
+          "283 · Move Zeroes",
+          "https://leetcode.com/problems/move-zeroes/",
+          "External version uses in-place modification and does not require returning the array."
+        ]
+      ],
+      "samples": [
+        [
+          [
+            [
+              0,
+              4,
+              0,
+              -2
+            ]
+          ],
+          [
+            4,
+            -2,
+            0,
+            0
+          ]
+        ]
+      ],
+      "submission": [
+        [
+          [
+            []
+          ],
+          []
+        ],
+        [
+          [
+            [
+              0,
+              0
+            ]
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            [
+              2,
+              5
+            ]
+          ],
+          [
+            2,
+            5
+          ]
+        ],
+        [
+          [
+            [
+              0,
+              7,
+              0,
+              3,
+              0
+            ]
+          ],
+          [
+            7,
+            3,
+            0,
+            0,
+            0
+          ]
+        ]
+      ],
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. The array may be empty."
+    },
+    {
+      "name": "Remove duplicates from a sorted array",
+      "fn": "uniqueSorted",
+      "prompt": "Given a nondecreasing integer array, return a new array containing each distinct value once, in order. Empty arrays are allowed. Do not modify the input. This is a simpler variant of LeetCode 26, which requires an in-place result.",
+      "starter": "function uniqueSorted(nums) {\n  // Write your solution here\n}",
+      "solution": "function uniqueSorted(nums) {\n  const out = [];\n  for (let i = 0; i < nums.length; i++) {\n    if (i === 0 || nums[i] !== nums[i-1]) out.push(nums[i]);\n  }\n  return out;\n}",
+      "analysis": "Θ(n) time, O(n) output space and Θ(1) auxiliary space excluding output.",
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": true,
+      "id": "uniqueSorted",
+      "exampleExplanation": "Keep one value from each equal group: 1, 2, then 3.",
+      "input": "nums: array of safe integers",
+      "output": "New array of distinct integers in order",
+      "hints": [
+        "Append the first element, then only elements that differ from their predecessor.",
+        "Keep index 0 when present, and keep each later element only if it differs from the previous one."
+      ],
+      "practice": [
+        [
+          "26 · Remove Duplicates from Sorted Array",
+          "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+          "Harder in-place variant; try only after the local exercise."
+        ]
+      ],
+      "samples": [
+        [
+          [
+            [
+              1,
+              1,
+              2,
+              3,
+              3
+            ]
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "submission": [
+        [
+          [
+            []
+          ],
+          []
+        ],
+        [
+          [
+            [
+              4,
+              4,
+              4
+            ]
+          ],
+          [
+            4
+          ]
+        ],
+        [
+          [
+            [
+              -2,
+              -2,
+              0,
+              1
+            ]
+          ],
+          [
+            -2,
+            0,
+            1
+          ]
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          [
+            1,
+            2,
+            3
+          ]
+        ]
+      ],
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. The array may be empty. The input is in nondecreasing order."
+    }
+  ],
+  "external": [
+    [
+      "1480 · Running Sum of 1d Array",
+      "https://leetcode.com/problems/running-sum-of-1d-array/",
+      "Similar cumulative-sum task; external constraints differ."
+    ],
+    [
+      "283 · Move Zeroes",
+      "https://leetcode.com/problems/move-zeroes/",
+      "External version uses in-place modification and does not require returning the array."
+    ],
+    [
+      "26 · Remove Duplicates from Sorted Array",
+      "https://leetcode.com/problems/remove-duplicates-from-sorted-array/",
+      "Harder in-place variant; try only after the local exercise."
+    ]
+  ],
+  "id": "arrays-day-02",
+  "topic": "Arrays"
+}

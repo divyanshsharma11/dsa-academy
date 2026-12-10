@@ -1,0 +1,507 @@
+{
+  "title": "Arrays · Beginner coding",
+  "time": "45–90 min",
+  "goal": "Start with five small exercises using loops, comparisons and indices. No hashing or advanced patterns required. Try each problem before revealing the solution.",
+  "resources": [
+    [
+      "MDN · Arrays",
+      "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Arrays",
+      "Review array indexing and length."
+    ],
+    [
+      "MDN · Loops and iteration",
+      "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Loops_and_iteration",
+      "Review for loops and for...of."
+    ]
+  ],
+  "lessons": [
+    {
+      "name": "Traverse and accumulate",
+      "body": "Visit each value in turn. A sum starts at zero; a counter starts at zero and increases only when its condition is met.",
+      "code": "let total = 0;\nfor (const x of nums) total += x;",
+      "task": "Trace the total for [3, -2, 4]."
+    },
+    {
+      "name": "Track a maximum",
+      "body": "For a nonempty array, start with its first element, then replace the maximum whenever a larger number appears. Starting at zero fails on all-negative input.",
+      "code": "[-8, -2, -5] → -2",
+      "task": "Why is zero a poor initial maximum?"
+    },
+    {
+      "name": "Indices and reverse traversal",
+      "body": "Start at index 0 for a forward search. Start at length − 1 for a reverse traversal. Return −1 for an unsuccessful search when the contract requires it.",
+      "code": "[8, 3, 6, 2] → first index of 6 is 2",
+      "task": "Which index is visited first in a reverse traversal?"
+    }
+  ],
+  "quiz": [
+    [
+      "What is the sum of an empty array in our exercise?",
+      [
+        "0",
+        "1",
+        "-1"
+      ],
+      0,
+      "Zero is the additive identity."
+    ],
+    [
+      "For a nonempty all-negative array, initialize the maximum with?",
+      [
+        "0",
+        "The first element",
+        "1"
+      ],
+      1,
+      "The first element is a valid candidate."
+    ],
+    [
+      "What is the first index of a JavaScript array?",
+      [
+        "1",
+        "-1",
+        "0"
+      ],
+      2,
+      "JavaScript arrays are zero-indexed."
+    ],
+    [
+      "If linear search finds no match, our function returns?",
+      [
+        "-1",
+        "0",
+        "The last index"
+      ],
+      0,
+      "-1 is the specified absence sentinel."
+    ],
+    [
+      "What is the worst-case time of a single full scan?",
+      [
+        "O(1)",
+        "O(n)",
+        "O(n²)"
+      ],
+      1,
+      "The work grows linearly with the number of elements."
+    ]
+  ],
+  "exercises": [
+    {
+      "name": "Sum of array elements",
+      "fn": "sumArray",
+      "prompt": "Return the sum of all integer elements. Return 0 for an empty array. Inputs and all intermediate sums fit safe JavaScript integers. Do not modify the array. Practise with a loop.",
+      "starter": "function sumArray(nums) {\n  // Write your solution here\n}",
+      "solution": "function sumArray(nums) {\n  let total = 0;\n  for (const n of nums) total += n;\n  return total;\n}",
+      "analysis": "Θ(n) time, Θ(1) auxiliary space.",
+      "noMutation": true,
+      "sameArray": false,
+      "id": "sumArray",
+      "exampleExplanation": "2 + 4 + 6 gives 12.",
+      "input": "nums: array of safe integers",
+      "output": "Integer sum",
+      "hints": [
+        "Start a total at zero and add each value.",
+        "Update the total once per element, then return it after the loop."
+      ],
+      "practice": [
+        [
+          "HackerRank / Simple Array Sum",
+          "https://www.hackerrank.com/challenges/simple-array-sum/problem",
+          "Practice summing an integer array under a different input contract."
+        ]
+      ],
+      "samples": [
+        [
+          [
+            [
+              2,
+              4,
+              6
+            ]
+          ],
+          12
+        ]
+      ],
+      "submission": [
+        [
+          [
+            []
+          ],
+          0
+        ],
+        [
+          [
+            [
+              -4,
+              7,
+              -2
+            ]
+          ],
+          1
+        ],
+        [
+          [
+            [
+              9
+            ]
+          ],
+          9
+        ],
+        [
+          [
+            [
+              0,
+              0,
+              0
+            ]
+          ],
+          0
+        ]
+      ],
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. The array may be empty. Intermediate sums fit in the safe integer range."
+    },
+    {
+      "name": "Find the largest element",
+      "fn": "largest",
+      "prompt": "Return the largest integer in a nonempty array. Do not modify the array. Practise without sorting.",
+      "starter": "function largest(nums) {\n  // Write your solution here\n}",
+      "solution": "function largest(nums) {\n  let best = nums[0];\n  for (const n of nums) if (n > best) best = n;\n  return best;\n}",
+      "analysis": "Θ(n) time, Θ(1) auxiliary space.",
+      "noMutation": true,
+      "sameArray": false,
+      "id": "largest",
+      "exampleExplanation": "9 is greater than both 3 and 2.",
+      "input": "nums: array of safe integers",
+      "output": "Largest integer",
+      "hints": [
+        "Initialize the maximum from the first element, not zero.",
+        "Replace the candidate only when the current number is greater."
+      ],
+      "practice": [
+        [
+          "1470 · Shuffle the Array",
+          "https://leetcode.com/problems/shuffle-the-array/",
+          "Extra practice for indexed traversal."
+        ]
+      ],
+      "samples": [
+        [
+          [
+            [
+              3,
+              9,
+              2
+            ]
+          ],
+          9
+        ]
+      ],
+      "submission": [
+        [
+          [
+            [
+              -8,
+              -2,
+              -5
+            ]
+          ],
+          -2
+        ],
+        [
+          [
+            [
+              7
+            ]
+          ],
+          7
+        ],
+        [
+          [
+            [
+              0,
+              -3
+            ]
+          ],
+          0
+        ],
+        [
+          [
+            [
+              4,
+              4,
+              4
+            ]
+          ],
+          4
+        ]
+      ],
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. The array contains at least one element."
+    },
+    {
+      "name": "Count occurrences",
+      "fn": "countOccurrences",
+      "prompt": "Return how many times target occurs in an integer array. Empty arrays are allowed. Do not modify the array.",
+      "starter": "function countOccurrences(nums, target) {\n  // Write your solution here\n}",
+      "solution": "function countOccurrences(nums, target) {\n  let count = 0;\n  for (const n of nums) if (n === target) count++;\n  return count;\n}",
+      "analysis": "Θ(n) time, Θ(1) auxiliary space.",
+      "noMutation": true,
+      "sameArray": false,
+      "id": "countOccurrences",
+      "exampleExplanation": "The value 2 appears at indices 0, 2, and 3.",
+      "input": "nums: array of safe integers, target: safe integer",
+      "output": "Integer count",
+      "hints": [
+        "Start a counter at zero. Increase it for each match.",
+        "Compare each number with target using strict equality."
+      ],
+      "practice": [
+        [
+          "LeetCode / Find Numbers with Even Number of Digits",
+          "https://leetcode.com/problems/find-numbers-with-even-number-of-digits/",
+          "Practice counting elements that meet a condition."
+        ]
+      ],
+      "samples": [
+        [
+          [
+            [
+              2,
+              1,
+              2,
+              2
+            ],
+            2
+          ],
+          3
+        ]
+      ],
+      "submission": [
+        [
+          [
+            [],
+            2
+          ],
+          0
+        ],
+        [
+          [
+            [
+              1,
+              3,
+              5
+            ],
+            2
+          ],
+          0
+        ],
+        [
+          [
+            [
+              -1,
+              0,
+              -1
+            ],
+            -1
+          ],
+          2
+        ],
+        [
+          [
+            [
+              4
+            ],
+            4
+          ],
+          1
+        ]
+      ],
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. The array may be empty."
+    },
+    {
+      "name": "Linear search",
+      "fn": "linearSearch",
+      "prompt": "Return the first zero-based index containing target, or -1 if absent. Empty arrays are allowed. Do not modify the array. Practise with an indexed loop.",
+      "starter": "function linearSearch(nums, target) {\n  // Write your solution here\n}",
+      "solution": "function linearSearch(nums, target) {\n  for (let i = 0; i < nums.length; i++) {\n    if (nums[i] === target) return i;\n  }\n  return -1;\n}",
+      "analysis": "O(n) worst-case time, Θ(1) auxiliary space.",
+      "noMutation": true,
+      "sameArray": false,
+      "id": "linearSearch",
+      "exampleExplanation": "6 first appears at index 2.",
+      "input": "nums: array of safe integers, target: safe integer",
+      "output": "First zero-based index, or -1",
+      "hints": [
+        "Scan from index zero and return immediately when you find a match.",
+        "The loop index is the answer; return -1 only after the loop ends."
+      ],
+      "practice": [
+        [
+          "1470 · Shuffle the Array",
+          "https://leetcode.com/problems/shuffle-the-array/",
+          "Extra practice for indexed traversal."
+        ]
+      ],
+      "samples": [
+        [
+          [
+            [
+              8,
+              3,
+              6,
+              2
+            ],
+            6
+          ],
+          2
+        ]
+      ],
+      "submission": [
+        [
+          [
+            [
+              4,
+              7,
+              4
+            ],
+            4
+          ],
+          0
+        ],
+        [
+          [
+            [],
+            9
+          ],
+          -1
+        ],
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ],
+            5
+          ],
+          -1
+        ],
+        [
+          [
+            [
+              -3
+            ],
+            -3
+          ],
+          0
+        ]
+      ],
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. The array may be empty."
+    },
+    {
+      "name": "Reverse an array",
+      "fn": "reverseArray",
+      "prompt": "Return a new array containing the input integers in reverse order. Do not modify the input. Empty arrays are allowed. Practise without the reverse method.",
+      "starter": "function reverseArray(nums) {\n  // Write your solution here\n}",
+      "solution": "function reverseArray(nums) {\n  const out = [];\n  for (let i = nums.length - 1; i >= 0; i--) out.push(nums[i]);\n  return out;\n}",
+      "analysis": "Θ(n) time, Θ(n) output space and Θ(1) auxiliary space excluding output.",
+      "noMutation": true,
+      "sameArray": false,
+      "newArray": true,
+      "id": "reverseArray",
+      "exampleExplanation": "Read 3, then 2, then 1 from right to left.",
+      "input": "nums: array of safe integers",
+      "output": "New reversed array",
+      "hints": [
+        "Traverse from the last index to zero and append each value.",
+        "Start at nums.length - 1 and decrease the index after each append."
+      ],
+      "practice": [
+        [
+          "HackerRank / Arrays - DS",
+          "https://www.hackerrank.com/challenges/arrays-ds/problem",
+          "Practice returning an array in reverse order."
+        ]
+      ],
+      "samples": [
+        [
+          [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ]
+      ],
+      "submission": [
+        [
+          [
+            []
+          ],
+          []
+        ],
+        [
+          [
+            [
+              9
+            ]
+          ],
+          [
+            9
+          ]
+        ],
+        [
+          [
+            [
+              -1,
+              0,
+              2
+            ]
+          ],
+          [
+            2,
+            0,
+            -1
+          ]
+        ],
+        [
+          [
+            [
+              7,
+              7,
+              4,
+              7
+            ]
+          ],
+          [
+            7,
+            4,
+            7,
+            7
+          ]
+        ]
+      ],
+      "constraints": "Inputs are dense arrays of safe JavaScript integers. The array may be empty."
+    }
+  ],
+  "external": [
+    [
+      "1929 · Concatenation of Array",
+      "https://leetcode.com/problems/concatenation-of-array/",
+      "Extra practice for constructing arrays."
+    ],
+    [
+      "1470 · Shuffle the Array",
+      "https://leetcode.com/problems/shuffle-the-array/",
+      "Extra practice for indexed traversal."
+    ]
+  ],
+  "id": "arrays-day-01",
+  "topic": "Arrays"
+}

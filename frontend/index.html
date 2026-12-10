@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSA Academy</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js" nonce="EDITOR_STYLE_NONCE"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true">[ ]</span> DSA Academy</a>
+      <details class="backup-menu">
+        <summary>Progress backup</summary>
+        <div class="backup-actions">
+          <button id="export">Export backup</button>
+          <button id="import">Import backup</button>
+          <button id="reset">Reset progress</button>
+          <input type="file" id="backup" accept=".json,application/json" hidden>
+        </div>
+      </details>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="curriculum">
+      <h1>Array practice</h1>
+      <nav id="days" aria-label="Curriculum days"></nav>
+    </aside>
+    <section class="panel" id="lesson" aria-label="Current lesson"></section>
+    <aside class="progress-panel" aria-labelledby="progress-heading">
+      <h2 id="progress-heading">Your progress</h2>
+      <div id="dashboard" aria-label="Progress dashboard"></div>
+    </aside>
+    <p id="storage" role="status">Loading curriculum...</p>
+  </main>
+</body>
+</html>
