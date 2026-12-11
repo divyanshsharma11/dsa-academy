@@ -1,17 +1,25 @@
 # DSA Academy
 
-DSA Academy is a local browser app for learning data structures and algorithms in JavaScript. It includes three array lessons and one beginner ASCII strings lesson, with 20 coding exercises, walkthroughs, quizzes, and progress tracking. The project owner created the original two lessons with ChatGPT.
+DSA Academy has 20 JavaScript problems on arrays and strings.
+
+## Why I built it
+
+I wanted one place to practice JavaScript and pick up where I left off. You can step through an example, write your own solution, and run tests on your computer. After installing, you can do all of that offline, and your progress stays in your browser.
 
 ## Installation
 
+<<<<<<< Updated upstream
 DSA Academy is available on npm. Install it with Node.js 24 and npm. [View the npm package](https://www.npmjs.com/package/dsa-academy)
+=======
+Install with Node.js 24 and npm. [View DSA Academy on npm](https://www.npmjs.com/package/dsa-academy)
+>>>>>>> Stashed changes
 
 ```sh
 npm install -g dsa-academy
 dsa-academy
 ```
 
-Open http://127.0.0.1:4174 in your browser. Installing the package requires an internet connection. The lessons and editor run locally after installation. Links to external readings and practice sites require internet access.
+Open http://127.0.0.1:4174. After installation, you can work through the lessons, run tests, and save progress offline.
 
 If port 4174 is occupied, close the other service or set `DSA_ACADEMY_PORT` before starting the app. Keep using the same address and browser profile to see saved progress.
 
@@ -19,13 +27,13 @@ If port 4174 is occupied, close the other service or set `DSA_ACADEMY_PORT` befo
 
 Progress, drafts, notes, and recent submissions are saved in the current browser profile at the dashboard's exact address. Use **Export backup** to keep a copy. To transfer progress from another address or browser profile, open the old app, export a backup, and choose **Import backup** in the new app.
 
-## Optional AI review
+## Add your own problems
 
-AI review starts **Off**. Practice, grading, and progress work offline after installation. To enable review, set your own `OPENAI_API_KEY` in the environment of the terminal that starts DSA Academy, then restart the app. Keep your key out of the browser and Git. The CLI reads its process environment. It does not load `.env` files automatically.
+Clone the repo and open a lesson JSON file in `curriculum/`. Copy an entry in `exercises`, give it a new ID, and add your own prompt, starter code, and test cases. Run `npm ci` and `npm start` to try it locally. Keep existing IDs so your saved progress still matches the right problems.
 
-In the Coding Lab, open **AI review** or **Review latest submission**. Choose **OpenAI**, select the editor draft or latest submission, and click **Request review**. The local server sends the selected code and the public exercise requirements to OpenAI. Notes, other submissions, hidden grading cases, and progress stay local. Feedback is advisory and does not affect grading.
+## Discussion
 
-Review requires internet access and an OpenAI API account with access to the model. API usage may incur charges. The default model is `gpt-5.4-mini`. Set `DSA_ACADEMY_AI_MODEL` to override it with a compatible Responses API model. DSA Academy requests `store: false`. OpenAI's abuse-monitoring retention rules can still apply. [API key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) · [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data)
+Have an idea for a problem or a way to make the app better? I'd like to hear it. [Join the discussion on GitHub](https://github.com/divyanshsharma11/dsa-academy/discussions).
 
 ## How it runs
 

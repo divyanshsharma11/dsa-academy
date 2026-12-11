@@ -23,6 +23,12 @@ Version 0.1.0 packages the existing four-day dashboard as a Node.js CLI. This re
 
 The project owner confirmed they created the original v3 HTML using ChatGPT. Day 1 and Day 2 retain its ten prompts, starters, reference solutions, theory and quizzes. At the owner's request, the release workspace also includes the existing Day 3 array scans and Day 4 beginner ASCII strings lessons from the private Academy. The linked MDN, LeetCode and HackerRank pages are external reading and practice references.
 
+## Optional code review setup
+
+Set `OPENAI_API_KEY` in the terminal environment and restart DSA Academy. Keep the key out of the browser and Git. The CLI does not load `.env` files automatically. In the Coding Lab, choose **OpenAI** and select the editor draft or latest submission before clicking **Request review**.
+
+The server sends the selected code and public exercise requirements to OpenAI. Notes, other submissions, grading cases, and progress stay local. Feedback does not affect grades. Review requires internet access and may incur API charges. The default model is `gpt-5.4-mini`. Set `DSA_ACADEMY_AI_MODEL` to use another compatible Responses API model. DSA Academy requests `store: false`. OpenAI's abuse-monitoring retention rules can still apply. [API key safety](https://help.openai.com/en/articles/5112595-best-practices-for-api-key-safety) · [OpenAI API data controls](https://developers.openai.com/api/docs/guides/your-data)
+
 ## Verification on 2026-12-10
 
 The original two-day release candidate passed 17 unit tests and a fresh Windows install passed the Edge browser smoke test, including v3 backup import. Its production dependency audit reported zero known npm advisories at the time of the check.
@@ -39,3 +45,4 @@ The four-day package contained exactly 16 intended files. All 28 unit tests pass
 - 2026-12-10. Imported the existing Day 3 and Day 4 lessons, their walkthroughs and the associated progress and compatibility tests.
 - 2026-12-11. Added opt-in OpenAI review for the editor draft or latest submission. All 29 Node tests passed. The 17-file npm tarball installed into a temporary prefix and passed the Windows Edge smoke test, including v3 migration, provider selection, and draft and submission review using mocked AI responses. The production dependency audit reported zero known npm advisories at the time of verification. A live OpenAI request has not been verified.
 - 2026-12-11. Added the MIT license and set the package license identifier to `MIT`.
+- 2026-12-11. Prepared 0.1.1 with a shorter package README and moved optional code review setup into these notes.
