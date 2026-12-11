@@ -45,6 +45,7 @@ function start() {
   let editor;
   let editingItem;
   let stopTrace;
+  let stopReview;
   const pending = new Map();
 
   function save() {
@@ -87,6 +88,8 @@ function start() {
 
   function render(focus) {
     stopTrace?.();
+    stopReview?.();
+    stopReview = undefined;
     stopTrace = undefined;
     const day = days[currentDay];
     const saved = dayState(state, day.id);
@@ -138,7 +141,10 @@ function start() {
       </div>
       <details id="walkthrough" class="trace"></details>
       <section class="editor-panel" aria-labelledby="code-label">
-        <div class="editor-heading"><h4 id="code-label">JavaScript solution</h4><button id="starter">Reset editor</button></div>
+        <div class="editor-heading"><h4 id="code-label">JavaScript solution</h4>
+          <div class="actions"><button type="button" id="ai-open" class="ai-entry" aria-controls="ai-review" aria-expanded="false">AI review</button>
+          <button id="starter">Reset editor</button></div>
+        </div>
         <div id="code"></div>
         <div class="editor-footer">
           <p id="code-help"><small>Tab indents. Shift+Tab outdents. Esc then Tab leaves the editor.</small></p>
@@ -149,8 +155,36 @@ function start() {
         </div>
       </section>
       <section class="results" aria-labelledby="results-title">
-        <div class="result-heading"><h4 id="results-title">Test results</h4><small id="attempts">${attemptText(item)}</small></div>
+        <div class="result-heading"><div><h4 id="results-title">Test results</h4><small id="attempts">${attemptText(item)}</small></div>
+          <button type="button" id="ai-review-latest" aria-controls="ai-review" aria-expanded="false" ${item.history.length ? '' : 'hidden'}>Review latest submission</button>
+        </div>
         <pre role="status" class="output">${esc(isPending ? 'Running tests...' : item.result || 'Run the sample to check your code.')}</pre>
+      </section>
+      <section id="ai-review" class="ai-review" aria-labelledby="ai-title" hidden>
+        <div class="ai-heading">
+          <div><h4 id="ai-title" tabindex="-1">AI code review</h4><p>Get feedback on your approach, edge cases, and complexity.</p></div>
+          <button type="button" id="ai-close" aria-label="Close AI review">Close</button>
+        </div>
+        <label for="ai-provider">AI provider</label>
+        <select id="ai-provider">
+          <option value="off">Off</option>
+          <option value="openai">OpenAI</option>
+        </select>
+        <fieldset id="ai-sources">
+          <legend>Which code should I review?</legend>
+          <div class="ai-choices">
+            <label><input type="radio" name="ai-source" value="draft" checked>
+              <span><strong>Editor draft</strong><small>Use the code currently in your editor.</small></span></label>
+            <label><input type="radio" name="ai-source" value="latest" ${item.history.length ? '' : 'disabled'}>
+              <span><strong>Latest submission</strong><small id="ai-latest-label">${item.history.length ? 'Use the last code you submitted.' : 'Available after you submit a solution.'}</small></span></label>
+          </div>
+        </fieldset>
+        <div class="ai-request-row">
+          <button type="button" id="ai-request" class="primary" aria-describedby="ai-disclosure" disabled>Request review</button>
+          <small id="ai-disclosure">Request review sends the selected code and exercise requirements to OpenAI. API charges may apply.</small>
+        </div>
+        <p id="ai-status" role="status"></p>
+        <section id="ai-feedback" aria-label="Review feedback" hidden></section>
       </section>
       <section class="study-tools" aria-label="Study tools">
       <details id="hints"><summary>Hints (${Math.min(item.hints, exercise.hints.length)}/${exercise.hints.length})</summary>
@@ -177,6 +211,7 @@ function start() {
         save();
       });
     }
+    stopReview = mountAiReview(exercise, item);
     $('#notes').value = item.notes;
     $('#notes').oninput = event => { item.notes = event.target.value; save(); };
     for (const field of ['bookmark', 'revision']) {
@@ -208,6 +243,126 @@ function start() {
     };
     $('#run').onclick = () => assess(exercise, item, 'run');
     $('#submit').onclick = () => assess(exercise, item, 'submit');
+  }
+
+  function renderAiFeedback(container, text) {
+    const sections = [];
+    const heading = /^(?:#{1,6}\s*)?(?:\*\*)?(Approach|Correctness and edge cases|Complexity|Next step)(?:\*\*)?(?:\s*:\s*(?:\*\*)?(.*)|\s*)$/i;
+    for (const line of text.split('\n')) {
+      const match = line.trim().match(heading);
+      if (match) sections.push({ title: match[1], lines: match[2] ? [match[2]] : [] });
+      else {
+        if (!sections.length) sections.push({ lines: [] });
+        sections.at(-1).lines.push(line);
+      }
+    }
+    container.replaceChildren(...sections.filter(section => section.lines.join('').trim()).map(section => {
+      const card = document.createElement('article');
+      if (section.title) {
+        const title = document.createElement('h5');
+        title.textContent = section.title;
+        card.append(title);
+      }
+      const body = document.createElement('p');
+      body.textContent = section.lines.join('\n').trim();
+      card.append(body);
+      return card;
+    }));
+  }
+
+  let reviewProvider = 'off';
+
+  function mountAiReview(exercise, item) {
+    const panel = $('#ai-review');
+    const button = $('#ai-request');
+    const provider = $('#ai-provider');
+    const sources = $('#ai-sources');
+    const status = $('#ai-status');
+    const feedback = $('#ai-feedback');
+    const editorOpen = $('#ai-open');
+    const latestOpen = $('#ai-review-latest');
+    const controller = new AbortController();
+    let opener;
+    provider.value = reviewProvider;
+
+    function open(trigger, source) {
+      opener = trigger;
+      if (!sources.disabled) sources.querySelector(`[value="${source}"]`).checked = true;
+      panel.hidden = false;
+      editorOpen.setAttribute('aria-expanded', 'true');
+      latestOpen.setAttribute('aria-expanded', 'true');
+      $('#ai-title').focus({ preventScroll: true });
+      panel.scrollIntoView({ block: 'start' });
+      if (!provider.disabled) void checkProvider();
+    }
+
+    async function checkProvider() {
+      button.disabled = true;
+      if (provider.value === 'off') {
+        status.textContent = 'AI review is off.';
+        return;
+      }
+      provider.disabled = true;
+      status.textContent = 'Checking AI availability...';
+      try {
+        const response = await fetch('/api/ai-review', { signal: controller.signal });
+        if (!response.ok) throw new Error();
+        const { enabled } = await response.json();
+        button.disabled = !enabled;
+        status.textContent = enabled ? '' : 'OpenAI is unavailable. Set OPENAI_API_KEY on the server and restart it.';
+      } catch {
+        if (!controller.signal.aborted) status.textContent = 'AI review is unavailable. Restart the Academy server and try again.';
+      } finally {
+        provider.disabled = false;
+      }
+    }
+
+    provider.onchange = () => {
+      reviewProvider = provider.value;
+      feedback.hidden = true;
+      void checkProvider();
+    };
+    editorOpen.onclick = () => open(editorOpen, 'draft');
+    latestOpen.onclick = () => open(latestOpen, 'latest');
+    $('#ai-close').onclick = () => {
+      panel.hidden = true;
+      editorOpen.setAttribute('aria-expanded', 'false');
+      latestOpen.setAttribute('aria-expanded', 'false');
+      opener?.focus();
+    };
+
+    button.onclick = async () => {
+      const latest = sources.querySelector('input:checked').value === 'latest';
+      const code = latest ? item.history[0]?.code : editor.state.doc.toString();
+      if (!code?.trim() || code.length > 6000) {
+        status.textContent = 'Choose a nonempty solution of up to 6,000 characters.';
+        return;
+      }
+      button.disabled = sources.disabled = provider.disabled = true;
+      button.textContent = 'Reviewing...';
+      feedback.hidden = true;
+      status.textContent = 'Review in progress.';
+      try {
+        const response = await fetch('/api/ai-review', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ provider: provider.value, exerciseId: exercise.id, code }),
+          signal: controller.signal,
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error ?? 'AI review is unavailable.');
+        renderAiFeedback(feedback, result.text);
+        feedback.hidden = false;
+        status.textContent = (latest ? 'Feedback on the submission you selected.' : 'Feedback on your draft when you clicked Request review.') +
+          (result.incomplete ? ' The response reached its output limit.' : '');
+      } catch (error) {
+        if (!controller.signal.aborted) status.textContent = error.message;
+      } finally {
+        button.textContent = 'Request review';
+        button.disabled = sources.disabled = provider.disabled = false;
+      }
+    };
+    return () => controller.abort();
   }
 
   function historyContent(history) {
@@ -250,7 +405,12 @@ function start() {
       $('#run').disabled = $('#submit').disabled = false;
       $('.output').textContent = item.result;
       $('#attempts').textContent = attemptText(item);
-      if (mode === 'submit') $('#submission-history').innerHTML = historyContent(item.history);
+      if (mode === 'submit') {
+        $('#submission-history').innerHTML = historyContent(item.history);
+        $('#ai-sources [value="latest"]').disabled = false;
+        $('#ai-latest-label').textContent = 'Use the last code you submitted.';
+        $('#ai-review-latest').hidden = false;
+      }
       $('#problem-status').textContent = item.solved ? 'Solved' : 'Unsolved';
       $('#problem-status').dataset.solved = item.solved;
       $('#problem-picker').selectedOptions[0].textContent =
