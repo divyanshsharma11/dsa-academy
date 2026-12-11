@@ -4,7 +4,7 @@ DSA Academy is a local browser app for learning data structures and algorithms i
 
 ## Installation
 
-The package is in local release preparation. After publication, use Node.js 24 and npm to install it.
+DSA Academy is available on npm. Install it with Node.js 24 and npm. [View the npm package](https://www.npmjs.com/package/dsa-academy)
 
 ```sh
 npm install -g dsa-academy
