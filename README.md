@@ -30,3 +30,7 @@ Review requires internet access and an OpenAI API account with access to the mod
 ## How it runs
 
 The server binds to the IPv4 loopback address and serves the dashboard, editor, and lessons. JavaScript solutions run in QuickJS compiled to WebAssembly in a browser Worker, with memory and execution limits. The browser receives the grading cases, so they can be inspected. The runtime has not undergone an adversarial security audit.
+
+## License
+
+DSA Academy is licensed under the MIT License. See [LICENSE](LICENSE).

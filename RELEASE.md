@@ -14,7 +14,7 @@ Version 0.1.0 packages the existing four-day dashboard as a Node.js CLI. This re
 
 ## Release criteria
 
-1. Select the open-source license, add its text and metadata, and set the repository and issues URLs when the public destination is known.
+1. The MIT license is recorded in `LICENSE` and the npm manifest. Set the repository and issues URLs before publication.
 2. Run source tests and inspect the tarball. Install it in an isolated npm prefix and exercise the installed CLI, including startup, grading, progress and backup import. Record the tested Node versions, platforms and browsers.
 3. Review the exact Git tree intended for public release and the exact npm tarball. The manifest is private during preparation. Remove that flag for publication after the content and release are authorized.
 4. Publish the verified tarball with npm account 2FA and smoke-test the exact registry version. Consider npm Trusted Publishing for later releases.
@@ -38,3 +38,4 @@ The four-day package contained exactly 16 intended files. All 28 unit tests pass
 - 2026-12-10. Recorded the owner's curriculum provenance confirmation and added the two lesson JSON files to the release workspace.
 - 2026-12-10. Imported the existing Day 3 and Day 4 lessons, their walkthroughs and the associated progress and compatibility tests.
 - 2026-12-11. Added opt-in OpenAI review for the editor draft or latest submission. All 29 Node tests passed. The 17-file npm tarball installed into a temporary prefix and passed the Windows Edge smoke test, including v3 migration, provider selection, and draft and submission review using mocked AI responses. The production dependency audit reported zero known npm advisories at the time of verification. A live OpenAI request has not been verified.
+- 2026-12-11. Added the MIT license and set the package license identifier to `MIT`.
