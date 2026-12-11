@@ -14,9 +14,9 @@ Version 0.1.0 packages the existing four-day dashboard as a Node.js CLI. This re
 
 ## Release criteria
 
-1. The MIT license is recorded in `LICENSE` and the npm manifest. Set the repository and issues URLs before publication.
+1. The MIT license is recorded in `LICENSE` and the npm manifest. The manifest links to the GitHub repository and issue tracker.
 2. Run source tests and inspect the tarball. Install it in an isolated npm prefix and exercise the installed CLI, including startup, grading, progress and backup import. Record the tested Node versions, platforms and browsers.
-3. Review the exact Git tree intended for public release and the exact npm tarball. The manifest is private during preparation. Remove that flag for publication after the content and release are authorized.
+3. Build the npm release from `main`. Review the exact Git tree intended for public release and the exact npm tarball. The manifest is private during preparation. Remove that flag for publication after the content and release are authorized.
 4. Publish the verified tarball with npm account 2FA and smoke-test the exact registry version. Consider npm Trusted Publishing for later releases.
 
 ## Curriculum provenance

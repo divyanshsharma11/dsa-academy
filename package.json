@@ -4,6 +4,13 @@
   "private": true,
   "license": "MIT",
   "description": "Guided JavaScript data structures and algorithms practice in a local browser dashboard.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/divyanshsharma11/dsa-academy.git"
+  },
+  "bugs": {
+    "url": "https://github.com/divyanshsharma11/dsa-academy/issues"
+  },
   "type": "module",
   "bin": {
     "dsa-academy": "./server.js"
