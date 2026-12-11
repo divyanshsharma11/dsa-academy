@@ -2,7 +2,7 @@
   "name": "dsa-academy",
   "version": "0.1.0",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "description": "Guided JavaScript data structures and algorithms practice in a local browser dashboard.",
   "type": "module",
   "bin": {
