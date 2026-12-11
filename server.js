@@ -4,6 +4,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { createAiReview } from './ai-review.js';
 
 const root = new URL('./', import.meta.url);
 const host = '127.0.0.1';
@@ -25,13 +26,27 @@ const [workerBundle, editorBundle] = await Promise.all([
   bundle('frontend/judge-worker.js'),
   bundle('frontend/editor.js'),
 ]);
+const curriculumRoutes = [
+  ...['01', '02', '03'].map(day => [`/curriculum/day-${day}.json`, `curriculum/arrays/day-${day}.json`]),
+  ['/curriculum/day-04.json', 'curriculum/strings/day-04.json'],
+];
 const routes = new Map([
   ['/', ['frontend/index.html', 'text/html']],
   ...['app', 'progress', 'runner', 'trace'].map(name => [`/${name}.js`, [`frontend/${name}.js`, 'text/javascript']]),
   ['/style.css', ['frontend/style.css', 'text/css']],
-  ...['01', '02', '03'].map(day => [`/curriculum/day-${day}.json`, [`curriculum/arrays/day-${day}.json`, 'application/json']]),
-  ['/curriculum/day-04.json', ['curriculum/strings/day-04.json', 'application/json']],
+  ...curriculumRoutes.map(([path, file]) => [path, [file, 'application/json']]),
 ]);
+const aiReview = createAiReview({
+  key: process.env.OPENAI_API_KEY?.trim(),
+  model: process.env.DSA_ACADEMY_AI_MODEL?.trim() || 'gpt-5.4-mini',
+  async findExercise(id) {
+    for (const [, file] of curriculumRoutes) {
+      const day = JSON.parse(await readFile(new URL(file, root), 'utf8'));
+      const exercise = day.exercises.find(item => item.id === id);
+      if (exercise) return exercise;
+    }
+  },
+});
 const policy = `default-src 'none'; script-src 'self'; style-src 'self' 'nonce-${editorNonce}'; style-src-attr 'unsafe-inline'; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`;
 const server = createServer(async (request, response) => {
   const path = request.url.split('?')[0];
@@ -39,6 +54,7 @@ const server = createServer(async (request, response) => {
   response.setHeader('Cache-Control', 'no-store');
   response.setHeader('Content-Security-Policy', path === '/judge-worker.js'
     ? "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'" : policy);
+  if (path === '/api/ai-review') return aiReview(request, response, server.address().port);
   if (request.method !== 'GET') { response.writeHead(405).end(); return; }
   if (path === '/judge-worker.js' || path === '/editor.js') {
     response.writeHead(200, { 'Content-Type': 'text/javascript' }).end(path === '/judge-worker.js' ? workerBundle : editorBundle);

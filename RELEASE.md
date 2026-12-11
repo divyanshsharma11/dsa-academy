@@ -10,6 +10,7 @@ Version 0.1.0 packages the existing four-day dashboard as a Node.js CLI. This re
 - The default address is `127.0.0.1:4174`. The private app already uses port 4173. Distinct addresses let both run and keep their browser storage separate. Existing progress transfers through the app's export and import controls.
 - The current server bundles the editor and judge Worker at startup. Reusing this architecture keeps the release close to the tested app and requires esbuild at runtime. Node.js 24 is the first supported major. Widen compatibility after testing the package on another major.
 - The Day 2 response advertises the two additional curriculum routes. Earlier servers without the header still show Days 1 and 2. The added lessons use the existing progress schema and leave the original lesson and exercise IDs intact.
+- The Coding Lab defaults to Off and offers OpenAI as the first AI review provider. The selection stays in the current page session. A localhost JSON endpoint accepts a review only from the matching browser origin and sends the selected code and allowlisted exercise fields to the fixed OpenAI Responses API endpoint. The key comes from the Node process environment. Review requests have a size limit, output token cap, 30-second upstream timeout, and one review in flight per server. Model feedback is rendered as plain text, and the app makes no automatic retries.
 
 ## Release criteria
 
@@ -36,3 +37,4 @@ The four-day package contained exactly 16 intended files. All 28 unit tests pass
 - 2026-12-10. Created the separate release candidate, added the npm executable and package allowlist, and selected a distinct loopback origin for public builds.
 - 2026-12-10. Recorded the owner's curriculum provenance confirmation and added the two lesson JSON files to the release workspace.
 - 2026-12-10. Imported the existing Day 3 and Day 4 lessons, their walkthroughs and the associated progress and compatibility tests.
+- 2026-12-11. Added opt-in OpenAI review for the editor draft or latest submission. All 29 Node tests passed. The 17-file npm tarball installed into a temporary prefix and passed the Windows Edge smoke test, including v3 migration, provider selection, and draft and submission review using mocked AI responses. The production dependency audit reported zero known npm advisories at the time of verification. A live OpenAI request has not been verified.

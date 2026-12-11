@@ -10,6 +10,7 @@
   },
   "files": [
     "server.js",
+    "ai-review.js",
     "frontend/app.js",
     "frontend/editor.js",
     "frontend/index.html",

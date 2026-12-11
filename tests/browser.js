@@ -37,7 +37,7 @@ try {
   }
 
   server = spawn(process.execPath, [process.argv[2] ?? 'server.js'], {
-    env: { ...process.env, DSA_ACADEMY_PORT: '0' },
+    env: { ...process.env, DSA_ACADEMY_PORT: '0', OPENAI_API_KEY: '' },
   });
   const url = await new Promise((resolve, reject) => {
     const lines = createInterface({ input: server.stdout });
@@ -173,6 +173,54 @@ try {
   await waitForSolved();
   assert.equal(await page.getByLabel('Notes').inputValue(), 'Review negative values.');
   assert.equal((await editor.innerText()).trimEnd(), passingCode);
+  const aiPanel = page.locator('#ai-review');
+  const provider = aiPanel.getByRole('combobox', { name: 'AI provider' });
+  const requestReview = aiPanel.getByRole('button', { name: 'Request review' });
+  const aiOpen = page.getByRole('button', { name: 'AI review', exact: true });
+  const aiLatest = page.getByRole('button', { name: 'Review latest submission', exact: true });
+  await aiOpen.click();
+  assert.equal(await provider.inputValue(), 'off');
+  assert.ok(await requestReview.isDisabled());
+  await provider.selectOption('openai');
+  await aiPanel.getByText(/Set OPENAI_API_KEY/).waitFor();
+  assert.ok(await requestReview.isDisabled());
+  await aiPanel.getByRole('button', { name: 'Close AI review' }).click();
+  assert.ok(await aiPanel.isHidden());
+  assert.ok(await aiOpen.evaluate(button => button === document.activeElement));
+
+  const reviewRequests = [];
+  await page.route('**/api/ai-review', async route => {
+    if (route.request().method() === 'GET') return route.fulfill({ json: { enabled: true } });
+    reviewRequests.push(route.request().postDataJSON());
+    await route.fulfill({
+      json: { text: 'Approach: <b>Plain text feedback</b>\n\n## Complexity\nLinear time.', incomplete: false },
+    });
+  });
+  await page.reload();
+  await waitForSolved();
+  await editor.fill('function sumArray(nums) { return 0; }');
+  await aiLatest.click();
+  assert.equal(await provider.inputValue(), 'off');
+  assert.ok(await aiPanel.getByRole('radio', { name: /^Latest submission/ }).isChecked());
+  await provider.selectOption('openai');
+  assert.equal(reviewRequests.length, 0);
+  await requestReview.click();
+  await aiPanel.getByText('<b>Plain text feedback</b>', { exact: true }).waitFor();
+  assert.equal(await aiPanel.getByRole('heading', { name: 'Complexity' }).count(), 1);
+  assert.deepEqual({ ...reviewRequests[0], code: reviewRequests[0].code.trimEnd() }, {
+    provider: 'openai', exerciseId: 'sumArray', code: passingCode,
+  });
+  await aiPanel.getByRole('button', { name: 'Close AI review' }).click();
+  assert.ok(await aiLatest.evaluate(button => button === document.activeElement));
+  await aiOpen.click();
+  assert.ok(await aiPanel.getByRole('radio', { name: /^Editor draft/ }).isChecked());
+  await requestReview.click();
+  await page.waitForFunction(() => document.querySelector('#ai-status').textContent.startsWith('Feedback on your draft'));
+  assert.equal(reviewRequests[1].code.trimEnd(), 'function sumArray(nums) { return 0; }');
+  await provider.selectOption('off');
+  assert.ok(await requestReview.isDisabled());
+  assert.equal(reviewRequests.length, 2);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   await page.getByRole('button', { name: /^Day 3/ }).click();
   await page.getByRole('heading', { name: 'Sum values at even indices' }).waitFor();
   await page.getByRole('button', { name: 'Run sample' }).click();

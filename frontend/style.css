@@ -166,3 +166,32 @@ label.option { display: block; margin: .3rem 0; }
 .trace-position { display: flex; align-items: center; flex-wrap: wrap; gap: .55rem; }
 .trace-position input { flex: 1 1 8rem; min-width: 0; accent-color: var(--accent); }
 .review-exercise { margin: .2rem 0; }
+button[hidden] { display: none; }
+.ai-entry, #ai-review-latest { border-color: #4d7868; color: var(--accent); }
+.ai-entry[aria-expanded="true"], #ai-review-latest[aria-expanded="true"] { background: var(--active); }
+.ai-review {
+  border: 1px solid #4d7868; border-radius: .75rem; margin: 1.1rem 0; padding: clamp(.75rem, 3vw, 1.15rem);
+  background: var(--surface); scroll-margin-top: 1rem;
+}
+.ai-heading, .ai-request-row { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.ai-heading { align-items: start; justify-content: space-between; margin-bottom: 1rem; }
+.ai-heading h4 { margin: 0 0 .25rem; font-size: 1.2rem; }
+.ai-heading p { margin: 0; color: var(--muted); }
+#ai-close { min-height: 2.2rem; font-size: .85rem; }
+#ai-sources { border: 0; padding: 0; margin: 0 0 .9rem; }
+#ai-sources legend { padding: 0; margin: 0 0 .4rem; font-weight: 650; }
+.ai-choices { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
+.ai-choices label { display: flex; align-items: start; gap: .55rem; padding: .65rem; cursor: pointer; border: 1px solid var(--line); border-radius: .55rem; background: var(--raised); }
+.ai-choices label:has(:checked) { background: var(--active); border-color: #76a994; }
+.ai-choices label:has(:disabled) { opacity: .6; cursor: default; }
+.ai-choices input { accent-color: var(--accent); margin-top: .28rem; }
+.ai-choices small { display: block; }
+#ai-status { margin: .65rem 0 0; color: var(--muted); }
+#ai-status:empty { display: none; }
+#ai-feedback:not([hidden]) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; margin-top: .75rem; }
+#ai-feedback article { margin: 0; background: var(--editor); }
+#ai-feedback h5 { margin: 0 0 .35rem; font-size: .93rem; color: var(--accent); }
+#ai-feedback p { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+  .ai-choices, #ai-feedback:not([hidden]) { grid-template-columns: minmax(0, 1fr); }
+}
