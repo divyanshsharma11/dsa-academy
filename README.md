@@ -8,11 +8,8 @@ I wanted one place to practice JavaScript and pick up where I left off. You can 
 
 ## Installation
 
-<<<<<<< Updated upstream
 DSA Academy is available on npm. Install it with Node.js 24 and npm. [View the npm package](https://www.npmjs.com/package/dsa-academy)
-=======
-Install with Node.js 24 and npm. [View DSA Academy on npm](https://www.npmjs.com/package/dsa-academy)
->>>>>>> Stashed changes
+
 
 ```sh
 npm install -g dsa-academy
