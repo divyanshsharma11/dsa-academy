@@ -2,6 +2,10 @@
 
 DSA Academy is an offline JavaScript practice app that opens in your browser. It has 20 problems on arrays and strings.
 
+[![npm version](https://img.shields.io/npm/v/dsa-academy)](https://www.npmjs.com/package/dsa-academy)
+[![npm downloads](https://img.shields.io/npm/dm/dsa-academy)](https://www.npmjs.com/package/dsa-academy)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 ## Why I built it
 
 I wanted one place to practice JavaScript and pick up where I left off. You can step through an example, write your own solution, and run tests on your computer. After installing, you can do all of that offline, and your progress stays in your browser.
