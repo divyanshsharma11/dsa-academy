@@ -1,6 +1,6 @@
 {
   "name": "dsa-academy",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "license": "MIT",
   "description": "Practice JavaScript data structures and algorithms offline with browser lessons, examples, and tests.",
