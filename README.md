@@ -1,6 +1,6 @@
 # DSA Academy
 
-DSA Academy has 20 JavaScript problems on arrays and strings.
+DSA Academy is an offline JavaScript practice app that opens in your browser. It has 20 problems on arrays and strings.
 
 ## Why I built it
 
@@ -8,17 +8,22 @@ I wanted one place to practice JavaScript and pick up where I left off. You can 
 
 ## Installation
 
-DSA Academy is available on npm. Install it with Node.js 24 and npm. [View the npm package](https://www.npmjs.com/package/dsa-academy)
-
+Install with Node.js 24 and npm. [View the npm package](https://www.npmjs.com/package/dsa-academy)
 
 ```sh
 npm install -g dsa-academy
 dsa-academy
 ```
 
-Open http://127.0.0.1:4174. After installation, you can work through the lessons, run tests, and save progress offline.
+Open http://127.0.0.1:4174.
 
 If port 4174 is occupied, close the other service or set `DSA_ACADEMY_PORT` before starting the app. Keep using the same address and browser profile to see saved progress.
+
+## Try your first problem
+
+Open **Day 1** and choose **Sum of array elements**. Step through the example, then write your solution. Click **Run sample** to check the example and **Submit solution** to run all five tests.
+
+![Day 1 showing the array sum exercise and its step-by-step example](https://raw.githubusercontent.com/divyanshsharma11/dsa-academy/main/docs/dsa-academy.png)
 
 ## Progress and backups
 
@@ -26,11 +31,11 @@ Progress, drafts, notes, and recent submissions are saved in the current browser
 
 ## Add your own problems
 
-Clone the repo and open a lesson JSON file in `curriculum/`. Copy an entry in `exercises`, give it a new ID, and add your own prompt, starter code, and test cases. Run `npm ci` and `npm start` to try it locally. Keep existing IDs so your saved progress still matches the right problems.
+Clone the [GitHub repo](https://github.com/divyanshsharma11/dsa-academy) and open a lesson file such as `curriculum/arrays/day-01.json`. Copy an entry in `exercises`, give it a new ID, and update the prompt, starter code, reference solution, and tests. Run `npm ci` and `npm start` to try it locally. Keep existing IDs so your saved progress still matches the right problems.
 
 ## Discussion
 
-Have an idea for a problem or a way to make the app better? I'd like to hear it. [Join the discussion on GitHub](https://github.com/divyanshsharma11/dsa-academy/discussions).
+Have an idea for a problem or a way to make the app better? I'd like to hear it. [Join the discussion on GitHub](https://github.com/divyanshsharma11/dsa-academy/discussions). If something breaks, [open an issue](https://github.com/divyanshsharma11/dsa-academy/issues).
 
 ## How it runs
 
