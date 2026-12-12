@@ -3,7 +3,16 @@
   "version": "0.1.1",
   "private": true,
   "license": "MIT",
-  "description": "Guided JavaScript data structures and algorithms practice in a local browser dashboard.",
+  "description": "Practice JavaScript data structures and algorithms offline with browser lessons, examples, and tests.",
+  "keywords": [
+    "dsa",
+    "data-structures",
+    "algorithms",
+    "javascript",
+    "coding-practice",
+    "offline",
+    "cli"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/divyanshsharma11/dsa-academy.git"
