@@ -1,6 +1,6 @@
 {
   "name": "dsa-academy",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "license": "MIT",
   "description": "Practice JavaScript data structures and algorithms offline with browser lessons, examples, and tests.",
@@ -47,7 +47,8 @@
   "scripts": {
     "start": "node server.js",
     "test": "node --test tests/*.test.js",
-    "test:browser": "node tests/browser.js"
+    "test:browser": "node tests/browser.js",
+    "test:package": "node --test tests/package.js"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
