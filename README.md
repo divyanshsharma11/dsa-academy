@@ -6,6 +6,7 @@ DSA Academy is an offline JavaScript practice app that opens in your browser. It
 [![Monthly Downloads](https://img.shields.io/npm/dm/dsa-academy?color=green)](https://www.npmjs.com/package/dsa-academy)
 [![Downloads](https://img.shields.io/npm/d18m/dsa-academy?color=blue)](https://npm-stat.com/charts.html?package=dsa-academy)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![CI](https://github.com/divyanshsharma11/dsa-academy/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/divyanshsharma11/dsa-academy/actions/workflows/ci.yml)
 
 ## Why I built it
 
@@ -37,6 +38,16 @@ Progress, drafts, notes, and recent submissions are saved in the current browser
 ## Add your own problems
 
 Clone the [GitHub repo](https://github.com/divyanshsharma11/dsa-academy) and open a lesson file such as `curriculum/arrays/day-01.json`. Copy an entry in `exercises`, give it a new ID, and update the prompt, starter code, reference solution, and tests. Run `npm ci` and `npm start` to try it locally. Keep existing IDs so your saved progress still matches the right problems.
+
+## Development
+
+From a clone of the repo, run `npm ci` once, then:
+
+- `npm test` checks the exercises, grading, progress and optional AI review.
+- `npm run test:package` builds the npm tarball, checks its file list, installs it in a temporary folder and starts the app.
+- `npm run test:browser` runs the browser smoke test in Microsoft Edge.
+
+GitHub Actions runs the first two on pushes and pull requests to `main` and `develop`.
 
 ## Discussion
 
